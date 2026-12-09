@@ -1,1 +1,76 @@
 @import "tailwindcss";
+
+/* ==========================================================================
+   Electric Neo-Brutalist Design System
+
+   Single source of truth: color and font-family tokens are declared once
+   inside @theme. Tailwind v4 turns each entry into both a utility
+   (bg-primary-accent, font-space-grotesk, ...) and a CSS custom property
+   (var(--color-primary-accent), var(--font-space-grotesk), ...).
+
+   Only tokens that are actually used across src/ are kept here.
+   ========================================================================== */
+@theme {
+  /* --- Brand ------------------------------------------------------------ */
+  --color-primary: #4E6700;
+  --color-primary-accent: #C7FF01;
+  --color-secondary: #752DD9;
+  --color-secondary-accent: #C4B5FD;
+  --color-tertiary: #BE023B;
+  --color-tertiary-accent: #FF4365;
+  --color-tertiary-subtle: #FFE6E7;
+
+  /* --- Backgrounds & surfaces ------------------------------------------ */
+  --color-bg: #E8E8E2;
+  --color-bg-accent: #EEEEEE;
+  --color-bg-subtle: #F3F3F3;
+  --color-surface: #FFFFFF;
+
+  /* --- Foreground ------------------------------------------------------- */
+  --color-foreground: #1B1B1B;
+  --color-foreground-accent: #434933;
+
+  /* --- Utility accents -------------------------------------------------- */
+  --color-yellow: #FFE600;
+  --color-mint: #22C55E;
+  --color-cyan: #38BDF8;
+
+  /* --- Fonts ------------------------------------------------------------ */
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", monospace;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide native scrollbars app-wide; content stays scrollable. */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-foreground);
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-accent);
+    color: var(--color-foreground);
+  }
+}
