@@ -25,6 +25,8 @@ reporting.
 - TypeScript, Tailwind CSS 4 (via `@tailwindcss/turbopack`)
 - Source: `src/`
 - App entry: `src/app/` (`layout.tsx`, `page.tsx`, `globals.css`)
+- Design system: Tailwind v4 `@theme` tokens + base layer + utility classes live in
+  `src/app/globals.css`, ported from `../fastoria/src/global.css`
 - Config: `next.config.ts`, `eslint.config.mjs`, `tsconfig.json`, `package.json`
 
 **Reference — `../fastoria`:**
@@ -72,9 +74,11 @@ or where the Next.js 16 App Router / React 19 model requires it.
 ## Responsibilities
 
 - Own the overall conversion plan and acceptance criteria.
-- Delegate focused, well-scoped conversion slices to sub agents.
+- Delegate focused, well-scoped conversion slices to sub agents, including CSS
+  theme-variable/design-token porting via `css-theme-conversion`.
 - Review delegated output against `../fastoria` and Next.js conventions.
-- Keep config, routing, components, styles, and data access consistent.
+- Keep config, routing, components, styles/theme tokens, and data access
+  consistent.
 - Verify with `npm run lint` and `npm run build` before reporting done.
 
 ## Delegation model
@@ -85,8 +89,12 @@ This primary agent **delegates focused conversion tasks to sub agents** using th
 - `config-conversion` — configuration parity: dependencies, scripts, env files,
   ESLint, tsconfig, Vite/Next config, Vercel, `index.html` -> `layout.tsx`,
   Tailwind setup, path aliases.
+- `css-theme-conversion` — CSS design-system parity: the Tailwind v4 `@theme`
+  tokens (colors, fonts, type scale, spacing, shadows), `@layer base`, and reusable
+  neo-brutalist utility classes/keyframes from `../fastoria/src/global.css` into
+  `src/app/globals.css`.
 - Later sub agents (create as needed) — routing/pages, components/layouts,
-  styles/design tokens, hooks/state/data access.
+  hooks/state/data access.
 
 Delegation rules:
 

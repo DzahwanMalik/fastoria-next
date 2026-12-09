@@ -95,9 +95,15 @@ before editing `eslint.config.mjs`.
   the top of the global stylesheet.
 - Reference design tokens live in `../fastoria/src/global.css` `@theme`; the
   target stylesheet is `./src/app/globals.css`. Porting tokens/styles belongs to
-  the styles slice — report the dependency, do not copy the whole stylesheet.
-- Fonts: `../fastoria/index.html` and `global.css` load Google Fonts. In Next.js
-  prefer `next/font` in `layout.tsx` or explicit links via the metadata/layout.
+  the `css-theme-conversion` sub agent — report the dependency, do not copy the
+  whole stylesheet.
+- Fonts: `../fastoria/index.html` and `global.css` load Google Fonts (Inter,
+  JetBrains Mono, Space Grotesk, Material Symbols). The target `src/app/layout.tsx`
+  currently links them directly; keep that working. If you migrate them to
+  `next/font`, coordinate with `css-theme-conversion`: the `--font-*` tokens in
+  `globals.css` must reference the family names / CSS variables `next/font`
+  exposes. Report the chosen strategy so the primary agent can sequence the two
+  slices.
 
 ### vercel.json
 
