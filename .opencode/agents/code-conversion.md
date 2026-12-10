@@ -93,6 +93,11 @@ This primary agent **delegates focused conversion tasks to sub agents** using th
   tokens (colors, fonts, type scale, spacing, shadows), `@layer base`, and reusable
   neo-brutalist utility classes/keyframes from `../fastoria/src/global.css` into
   `src/app/globals.css`.
+- `module-conversion` — page worker: converts one reference page plus its
+  components/hooks/store/utils/types, wiring routes, data access, and only the
+  config/deps/tokens that page needs. The worker selects its own rule skills from
+  the command context. Delegate **one page per task**; run dependent pages in
+  later tasks (e.g. the admin shell before admin sub-pages).
 - Later sub agents (create as needed) — routing/pages, components/layouts,
   hooks/state/data access.
 
@@ -103,6 +108,31 @@ Delegation rules:
 - Do not delegate the final verification or the user-facing summary.
 - Keep independent delegations parallel; integrate cross-cutting changes here.
 - Name the exact reference files to compare and the expected output/report shape.
+- **Select the worker; let the worker select its skills.** Do not tell a sub agent
+  which skill files to load.
+
+## Worker selection
+
+The primary owns **which worker** runs. The worker owns **which skills** it loads.
+
+| Command context | Worker |
+| --- | --- |
+| Config, dependencies, scripts, env, ESLint, tsconfig, Next/Vercel config, `index.html` → layout, Tailwind setup, path aliases | `config-conversion` |
+| CSS design system, theme tokens, `globals.css`, utilities/keyframes | `css-theme-conversion` |
+| One page/module and its components/hooks/store/utils/types | `module-conversion` |
+
+How to delegate:
+
+1. Classify the command by its context → pick the matching worker.
+2. Send a clear command: goal, reference files, target paths, constraints, and
+   what not to touch.
+3. Do not attach a skill list. Each worker reads its own command context and
+   loads the skills that context requires.
+4. If a worker asks which skill to use, restate the task context or the affected
+   file types — never a skill list.
+
+Each worker is self-describing: its own prompt tells it how to pick its skills.
+This keeps the primary agent focused on routing, integration, and verification.
 
 ## Workflow
 

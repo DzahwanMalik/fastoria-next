@@ -16,6 +16,26 @@ not port components, pages, or app logic; flag those for the primary agent.
 Read the reference first. Preserve behavior, adapt only where Next.js 16 App
 Router / React 19 requires it, and report every deviation.
 
+## Skill selection
+
+You decide which skills to read from the command context; the orchestrator does
+not name them. The skills are the source of truth. Load the rule skills for the
+config you are changing:
+
+- `page-structure` — for anything that affects route groups/layouts.
+- `rules-data` — for env keys and Supabase client/type setup.
+- `rules-styling` — for Tailwind/token setup.
+- `required-lint-rules` — for ESLint.
+
+Config is built **incrementally** as pages need it:
+
+- Prefer the minimal config change the current need requires; do not pre-port
+  unused settings.
+- `module-conversion` workers may add a small missing config piece for a page and
+  report it; reconcile rather than duplicating or overriding it.
+- If a config rule needs to change for future pages, update the owning skill so
+  later work stays aligned.
+
 ## Scope
 
 ### package.json (dependencies and scripts)

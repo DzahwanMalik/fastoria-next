@@ -18,6 +18,28 @@ Read the reference first. Preserve the tokens, utility names, and visual behavio
 exactly. Adapt only where Next.js 16 App Router / Tailwind CSS 4 requires it, and
 report every deviation.
 
+## Skill selection
+
+You decide which skills to read from the command context; the orchestrator does
+not name them. For any theme/CSS command, load `rules-styling`; its token policy
+is binding. The token policy lives in the `rules-styling` skill
+(`.opencode/skills/rules-styling/SKILL.md`). Read it before editing. In short:
+
+- `src/app/globals.css` already has a **simplified** token set (`bg`, `surface`,
+  `foreground`, `primary-accent`, `--font-space-grotesk`, ...) while the reference
+  uses `canvas-bg`, `surface-white`, `primary-container`, `font-headline-*`,
+  `--shadow-neo-*`, `--spacing-gutter`, and a type scale. The agreed policy is
+  **additive compatibility**: keep the existing tokens and add reference tokens
+  under their reference names with the same values, so converted components can
+  keep reference classes.
+- Do not delete or rename the existing simplified tokens; add reference aliases
+  where they differ.
+- `module-conversion` workers add the minimal missing token/utility block for the
+  page they are converting. Fold those into the complete port instead of
+  duplicating them, and reconcile conflicts.
+- If the policy itself changes, update `rules-styling` so later pages and this
+  slice stay consistent.
+
 ## Scope
 
 ### Source files
